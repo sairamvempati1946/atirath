@@ -353,16 +353,55 @@
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            position: relative;
         }
 
         .hero-image .carousel-item {
             height: 450px;
+            position: relative;
         }
 
         .hero-image .carousel-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+        }
+
+        /* Carousel Image Overlay - Title Text */
+        .carousel-caption-custom {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            right: 40px;
+            padding: 20px 30px;
+            border-radius: 12px;
+            text-align: left;
+            backdrop-filter: blur(1px);
+            transition: all 0.3s ease;
+        }
+
+        .carousel-caption-custom h3 {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .carousel-caption-custom p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            font-weight: 300;
+        }
+
+        .carousel-caption-custom .caption-icon {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: #fff;
+            margin-top: 6px;
         }
 
         .hero-image .carousel-control-prev-icon,
@@ -405,6 +444,21 @@
 
             .hero-image .carousel-item {
                 height: 280px;
+            }
+
+            .carousel-caption-custom {
+                bottom: 15px;
+                left: 15px;
+                right: 15px;
+                padding: 12px 18px;
+            }
+
+            .carousel-caption-custom h3 {
+                font-size: 1rem;
+            }
+
+            .carousel-caption-custom p {
+                font-size: 0.75rem;
             }
         }
 
@@ -2639,8 +2693,10 @@
                             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                                 <li class="nav-item"><a class="nav-link active" onclick="showPage('home')">Home</a></li>
                                 <li class="nav-item"><a class="nav-link" onclick="showPage('profile')">Profile</a></li>
-                                <li class="nav-item"><a class="nav-link" onclick="showPage('cbgplant')">CBG Plant</a></li>
-                                <li class="nav-item"><a class="nav-link" onclick="showPage('leadership')">Leadership</a> </li>
+                                <li class="nav-item"><a class="nav-link" onclick="showPage('cbgplant')">CBG Plant</a>
+                                </li>
+                                <li class="nav-item"><a class="nav-link" onclick="showPage('leadership')">Leadership</a>
+                                </li>
                                 <li class="nav-item"><a class="nav-link" onclick="showPage('careers')">Careers</a></li>
                                 <li class="nav-item"><a class="nav-link" onclick="showPage('gallery')">Gallery</a></li>
                                 <li class="nav-item"><a class="nav-link" onclick="showPage('contact')">Contact</a></li>
@@ -2677,10 +2733,10 @@
          ============================================================ -->
 
     <!-- ============================================================
-         PAGE: HOME (Hero + About + Vision & Mission + Core Values + Strategic Alignment + Contact Form)
+         PAGE: HOME (Hero with Image Titles + About + Vision & Mission + Core Values + Strategic Alignment + Contact Form)
          ============================================================ -->
     <div id="page-home" class="page-section active">
-        <!-- HERO -->
+        <!-- HERO with Carousel and Image Titles -->
         <section class="hero-section reveal" id="home">
             <div class="auto-container">
                 <div class="row align-items-center">
@@ -2719,17 +2775,33 @@
                                 <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
                             </div>
                             <div class="carousel-inner">
+                                <!-- Slide 1 -->
                                 <div class="carousel-item active">
                                     <img src="./Images/Andhra Pradesh MoU Signing Event/21.jpeg" class="d-block w-100"
                                         alt="MoU Andhra" loading="lazy">
+                                    <div class="carousel-caption-custom">
+                                        <h3><i class="fas fa-file-signature" style="margin-right:10px;"></i> Andhra Pradesh
+                                            MoU Signing</h3>
+                                    </div>
                                 </div>
+                                <!-- Slide 2 -->
                                 <div class="carousel-item">
                                     <img src="./Images/Telangana MoU Signing/10.jpeg" class="d-block w-100"
                                         alt="MoU Telangana" loading="lazy">
+                                    <div class="carousel-caption-custom">
+                                        <h3><i class="fas fa-file-signature" style="margin-right:10px;"></i> Telangana
+                                            MoU Signing</h3>
+                                    </div>
                                 </div>
+                                <!-- Slide 3 -->
                                 <div class="carousel-item">
                                     <img src="./Images/Telangana MoU Signing/3.jpeg" class="d-block w-100"
                                         alt="MoU Event" loading="lazy">
+                                    <div class="carousel-caption-custom">
+                                        <h3><i class="fas fa-handshake" style="margin-right:10px;"></i> Partnership Ceremony
+                                        </h3>
+                                        
+                                    </div>
                                 </div>
                             </div>
                             <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel"
@@ -3367,6 +3439,9 @@
         </section>
     </div>
 
+    <!--  ============================================================
+         PAGE: LEADERSHIP (Executive Leadership + Strategic Advisory Board)
+         ============================================================ -->
     <!-- <div id="page-leadership" class="page-section">
         <section class="page-header reveal">
             <div class="auto-container">
@@ -3376,6 +3451,7 @@
                     commercialization.</p>
             </div>
         </section>
+
         <section class="leadership-section reveal" id="leadershipSection">
             <div class="auto-container">
                 <div class="section-header">
@@ -3385,10 +3461,10 @@
                     <div class="spinner"></div>
                     <p style="color: var(--gray-text);">Loading Leadership...</p>
                 </div>
-                <div class="leadership-grid" id="leadershipGrid">
-                </div>
+                <div class="leadership-grid" id="leadershipGrid"></div>
             </div>
         </section>
+
         <section class="advisory-section reveal" id="advisorySection">
             <div class="auto-container">
                 <div class="section-header">
@@ -3398,10 +3474,10 @@
                     <div class="spinner"></div>
                     <p style="color: var(--gray-text);">Loading advisory board...</p>
                 </div>
-                <div class="advisory-grid" id="advisoryGrid">
-                </div>
+                <div class="advisory-grid" id="advisoryGrid"></div>
             </div>
         </section>
+
         <div class="cta-section">
             <div class="auto-container">
                 <div class="row">
@@ -3415,7 +3491,7 @@
                 </div>
             </div>
         </div>
-    </div> -->
+    </div> --> 
 
     <!-- ============================================================
          PAGE: CAREERS (Benefits + Jobs + Culture + Careers CTA)
@@ -3957,10 +4033,10 @@
                     <div class="footer-widget">
                         <h5>Quick Links</h5>
                         <ul class="list-link">
-                            <li><a href="#page-cbgplant" onclick="showPage('cbgplant')">CBG Manufacturing Plant</a></li>
-                            <li><a href="#page-profile" onclick="showPage('profile')">Profile</a></li>
-                            <li><a href="#page-careers"onclick="showPage('careers')">Careers</a></li>
-                            <li><a href="#page-gallery"onclick="showPage('gallery')">Gallery</a></li>
+                            <li><a href="#" onclick="showPage('cbgplant')">CBG Manufacturing Plant</a></li>
+                            <li><a href="#" onclick="showPage('cbgplant')">Profile</a></li>
+                            <li><a href="#">Napier Grass</a></li>
+                            <li><a href="#">Viksit Bharat Scheme</a></li>
                         </ul>
                     </div>
                 </div>
@@ -3968,9 +4044,9 @@
                     <div class="footer-widget">
                         <h5>Company</h5>
                         <ul class="list-link">
-                            <li><a href="#page-about" onclick="showPage('home')">About Us</a></li>
-                            <li><a href="#page-leadership" onclick="showPage('leadership')">Leadership</a></li>
-                            <li><a href="#investor"onclick="showPage('investor')">Investment</a></li>
+                            <li><a href="#" onclick="showPage('home')">About Us</a></li>
+                            <li><a href="#" onclick="showPage('leadership')">Leadership</a></li>
+                            <li><a href="#" onclick="showPage('careers')">Careers</a></li>
                             <li><a href="#" onclick="showPage('contact')">Contact Us</a></li>
                         </ul>
                     </div>
@@ -3979,10 +4055,10 @@
                     <div class="footer-widget">
                         <h5>Legal</h5>
                         <ul class="list-link">
-                            <li><a href="#privacypolicy.html">Privacy Policy</a></li>
-                            <li><a href="#termsofservice.html">Terms of Service</a></li>
-                            <li><a href="#csrpolicy.html">CSR Policy</a></li>
-                            <li><a href="#partnershippolicy.html">Partnership Policy</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">CSR Policy</a></li>
+                            <li><a href="#">Partnership Policy</a></li>
                         </ul>
                     </div>
                 </div>
